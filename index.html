@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Hotel | Luxury Reimagined</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="light">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">JD HOTEL</div>
+            <ul class="nav-links">
+                <li><a href="#home" data-t="nav_home">Home</a></li>
+                <li><a href="#rooms" data-t="nav_rooms">Rooms</a></li>
+                <li><a href="#about" data-t="nav_about">About</a></li>
+                <li><a href="#contact" data-t="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-toggle" id="theme-toggle" title="Toggle Theme">
+                    <i data-lucide="sun" id="theme-icon"></i>
+                </button>
+                <button class="btn-toggle" id="lang-toggle" title="Switch Language">
+                    <span id="lang-text" style="font-weight: bold; font-size: 0.9rem;">UR</span>
+                </button>
+                <button class="btn-primary" id="login-open" data-t="btn_login">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 data-t="hero_title">Welcome to JD Hotel</h1>
+                <p data-t="hero_subtitle">Experience luxury like never before in the heart of the city.</p>
+                <a href="#rooms" class="btn-primary" data-t="btn_book_now">Book Your Stay Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms" id="rooms">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 data-t="rooms_title">Our Room Packages</h2>
+                <p data-t="rooms_subtitle">Handpicked rooms for your comfort</p>
+            </div>
+            <div class="rooms-grid" id="rooms-container">
+                <!-- Rooms will be injected by script -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about" style="padding: 5rem 0; background: var(--card-bg);">
+        <div class="container">
+            <div class="rooms-grid" style="align-items: center;">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80&w=2074"
+                        alt="About JD"
+                        style="width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 data-t="about_title" style="font-size: 2.5rem; margin-bottom: 1.5rem;">Luxury Redefined</h2>
+                    <p data-t="about_text" style="font-size: 1.1rem; margin-bottom: 2rem;">JD Hotel offers an
+                        unparalleled experience of comfort and sophistication. From our world-class dining to our serene
+                        spa, every detail is designed for your pleasure.</p>
+                    <button class="btn-primary" data-t="btn_learn_more">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 4rem 0; background: var(--secondary); color: #fff; text-align: center;">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 2rem;">JD HOTEL</div>
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+                <a href="#" style="color: #fff;"><i data-lucide="facebook"></i></a>
+                <a href="#" style="color: #fff;"><i data-lucide="instagram"></i></a>
+                <a href="#" style="color: #fff;"><i data-lucide="twitter"></i></a>
+            </div>
+            <p data-t="footer_copy">&copy; 2026 JD Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button id="modal-close"
+                style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: var(--primary);">&times;</button>
+            <h2 data-t="login_title" style="margin-bottom: 2rem;">Login to Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label data-t="label_mobile" for="mobile">Mobile Number</label>
+                    <input type="text" id="mobile" placeholder="03XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label data-t="label_cnic" for="cnic">CNIC Number</label>
+                    <input type="text" id="cnic" placeholder="XXXXX-XXXXXXX-X" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;" data-t="btn_login_submit">Login</button>
+                <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+                    <span data-t="no_account">Don't have an account?</span>
+                    <a href="#" id="register-open" style="color: var(--primary); font-weight: 600;"
+                        data-t="link_register">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button id="reg-modal-close"
+                style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: var(--primary);">&times;</button>
+            <h2 data-t="register_title" style="margin-bottom: 2rem;">Create Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label data-t="label_name" for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Javed Iqbal" required>
+                </div>
+                <div class="form-group">
+                    <label data-t="label_mobile" for="reg-mobile">Mobile Number</label>
+                    <input type="text" id="reg-mobile" placeholder="03XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label data-t="label_cnic" for="reg-cnic">CNIC Number</label>
+                    <input type="text" id="reg-cnic" placeholder="XXXXX-XXXXXXX-X" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;"
+                    data-t="btn_register_submit">Register</button>
+                <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+                    <span data-t="have_account">Already have an account?</span>
+                    <a href="#" id="login-link" style="color: var(--primary); font-weight: 600;"
+                        data-t="btn_login">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        // Initialize AOS
+        AOS.init({ once: true });
+    </script>
+</body>
+
+</html>
